@@ -1,0 +1,32 @@
+{
+  "hardware": "Tesla T4 (16GB VRAM)",
+  "framework": "PyTorch + CUDA Runtime",
+  "model": "ResNet-18 (Pretrained)",
+  "benchmarks": [
+    {
+      "mode": "Concurrent (FP32 - Baseline)",
+      "batches": 12,
+      "batch_size": 32,
+      "elapsed_sec": 2.2581,
+      "peak_vram_mb": 473.44,
+      "error_flag": true,
+      "fault_tolerance_note": "Task-Corrupt (NaN) berhasil dideteksi dan ditolak tanpa menghentikan worker lain"
+    },
+    {
+      "mode": "Concurrent + Memory Optimization (FP16 Mixed Precision)",
+      "batches": 12,
+      "batch_size": 32,
+      "elapsed_sec": 0.6145,
+      "peak_vram_mb": 297.71,
+      "vram_savings_percent": 37.1,
+      "speedup_vs_fp32": "3.67x"
+    },
+    {
+      "mode": "Parallel (CPU 2-Core Multiprocessing)",
+      "batches": 4,
+      "batch_size": 8,
+      "elapsed_sec": 2.1332,
+      "peak_vram_mb": 0.0
+    }
+  ]
+}
