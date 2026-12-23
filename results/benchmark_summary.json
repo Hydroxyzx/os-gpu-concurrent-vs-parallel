@@ -1,0 +1,220 @@
+{
+  "hardware": "Tesla T4",
+  "cpu_cores": 2,
+  "torch_version": "2.14.1+cu130",
+  "model": "ResNet-18 (pretrained)",
+  "data": "tensor sintetis (B, 3, 224, 224)",
+  "repeats": 3,
+  "experiment_a": [
+    {
+      "mode": "Sequential (FP32)",
+      "device": "cuda",
+      "batches": 12,
+      "batch_size": 32,
+      "workers": 1,
+      "elapsed_sec": 0.5974,
+      "all_runs_sec": [
+        0.7328,
+        0.5974,
+        0.5968
+      ],
+      "throughput_img_per_sec": 642.8,
+      "peak_vram_mb": 304.38,
+      "completed_tasks": 12,
+      "start_order": [
+        "Task-0",
+        "Task-2",
+        "Task-4",
+        "Task-6",
+        "Task-8",
+        "Task-10",
+        "Task-1",
+        "Task-3",
+        "Task-5",
+        "Task-7",
+        "Task-9",
+        "Task-11"
+      ],
+      "error_flag": false,
+      "error_logs": [],
+      "speedup_vs_sequential": 1.0
+    },
+    {
+      "mode": "Concurrent (FP32)",
+      "device": "cuda",
+      "batches": 12,
+      "batch_size": 32,
+      "workers": 4,
+      "elapsed_sec": 0.4411,
+      "all_runs_sec": [
+        0.4449,
+        0.4173,
+        0.4411
+      ],
+      "throughput_img_per_sec": 870.6,
+      "peak_vram_mb": 604.57,
+      "completed_tasks": 12,
+      "start_order": [
+        "Task-0",
+        "Task-8",
+        "Task-2",
+        "Task-4",
+        "Task-6",
+        "Task-10",
+        "Task-1",
+        "Task-5",
+        "Task-3",
+        "Task-7",
+        "Task-9",
+        "Task-11"
+      ],
+      "error_flag": false,
+      "error_logs": [],
+      "speedup_vs_sequential": 1.35
+    },
+    {
+      "mode": "Concurrent (FP16)",
+      "device": "cuda",
+      "batches": 12,
+      "batch_size": 32,
+      "workers": 4,
+      "elapsed_sec": 0.3615,
+      "all_runs_sec": [
+        0.3615,
+        0.3508,
+        0.3743
+      ],
+      "throughput_img_per_sec": 1062.2,
+      "peak_vram_mb": 479.21,
+      "completed_tasks": 12,
+      "start_order": [
+        "Task-0",
+        "Task-8",
+        "Task-6",
+        "Task-2",
+        "Task-4",
+        "Task-10",
+        "Task-1",
+        "Task-3",
+        "Task-5",
+        "Task-7",
+        "Task-9",
+        "Task-11"
+      ],
+      "error_flag": false,
+      "error_logs": [],
+      "speedup_vs_sequential": 1.65
+    }
+  ],
+  "experiment_b_cpu": [
+    {
+      "mode": "CPU Sequential",
+      "device": "cpu",
+      "batches": 4,
+      "batch_size": 8,
+      "workers": 1,
+      "elapsed_sec": 1.8458,
+      "all_runs_sec": [
+        2.0481,
+        1.8458,
+        1.4257
+      ],
+      "throughput_img_per_sec": 17.3,
+      "peak_vram_mb": 0.0,
+      "completed_tasks": 4,
+      "start_order": [
+        "Task-0",
+        "Task-2",
+        "Task-1",
+        "Task-3"
+      ],
+      "error_flag": false,
+      "error_logs": [],
+      "speedup_vs_sequential": 1.0
+    },
+    {
+      "mode": "CPU Concurrent (2 thread)",
+      "device": "cpu",
+      "batches": 4,
+      "batch_size": 8,
+      "workers": 2,
+      "elapsed_sec": 1.3236,
+      "all_runs_sec": [
+        1.3447,
+        1.3236,
+        1.3161
+      ],
+      "throughput_img_per_sec": 24.2,
+      "peak_vram_mb": 0.0,
+      "completed_tasks": 4,
+      "start_order": [
+        "Task-0",
+        "Task-2",
+        "Task-1",
+        "Task-3"
+      ],
+      "error_flag": false,
+      "error_logs": [],
+      "speedup_vs_sequential": 1.39
+    },
+    {
+      "mode": "CPU Parallel (2 proses)",
+      "device": "cpu",
+      "batches": 4,
+      "batch_size": 8,
+      "workers": 2,
+      "elapsed_sec": 1.4379,
+      "all_runs_sec": [
+        1.4577,
+        1.4379,
+        1.3916
+      ],
+      "process_startup_sec": 6.4486,
+      "throughput_img_per_sec": 22.3,
+      "peak_vram_mb": 0.0,
+      "completed_tasks": 4,
+      "start_order": [
+        "Task-0",
+        "Task-2",
+        "Task-1",
+        "Task-3"
+      ],
+      "error_flag": false,
+      "error_logs": [],
+      "speedup_vs_sequential": 1.28
+    }
+  ],
+  "fault_tolerance": {
+    "concurrent": {
+      "passed": true,
+      "error_flag": true,
+      "error_logs": [
+        "[ERROR] Task-Corrupt gagal: input korup (NaN/Inf)",
+        "[OOM] Task-OOM dialihkan ke CPU."
+      ],
+      "completed": {
+        "Task-0": "cuda",
+        "Task-1": "cuda",
+        "Task-2": "cuda",
+        "Task-3": "cuda",
+        "Task-OOM": "cpu-fallback"
+      },
+      "note": "OOM disimulasikan dengan melempar torch.cuda.OutOfMemoryError"
+    },
+    "parallel": {
+      "passed": true,
+      "error_flag": true,
+      "error_logs": [
+        "[ERROR] Task-Corrupt gagal: input korup (NaN/Inf)"
+      ],
+      "completed": [
+        "Task-0",
+        "Task-1"
+      ]
+    }
+  },
+  "fp16_vs_fp32": {
+    "vram_savings_percent": 20.7,
+    "speedup": 1.22
+  }
+}
